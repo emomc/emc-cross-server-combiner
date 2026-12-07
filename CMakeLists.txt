@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.21)
+project(EMCServerCores LANGUAGES CXX RC)
+
+add_executable(EMCServerCores WIN32 main.cpp core_library.cpp resources.rc)
+target_compile_features(EMCServerCores PRIVATE cxx_std_17)
+target_compile_definitions(EMCServerCores PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(EMCServerCores PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/utf-8;/W4;/permissive->)
+target_link_options(EMCServerCores PRIVATE /MANIFEST:NO)
+target_link_libraries(EMCServerCores PRIVATE advapi32 comctl32 gdi32 ole32 shell32 user32 uuid)
+set_property(TARGET EMCServerCores PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")

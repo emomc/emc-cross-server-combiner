@@ -1,0 +1,18 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resources.h"
+
+1 RT_MANIFEST "app.manifest"
+
+ID_ADD_DIALOG DIALOGEX 0, 0, 390, 212
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "添加服务器核心"
+FONT 9, "Microsoft YaHei UI"
+BEGIN
+    LTEXT "选择一个或多个 Minecraft 服务器核心文件（.jar）。", -1, 14, 14, 362, 15
+    PUSHBUTTON "选择 .jar 文件…", ID_BROWSE, 14, 32, 102, 21
+    LISTBOX ID_PENDING_CORES, 14, 63, 362, 97, LBS_NOINTEGRALHEIGHT | LBS_NOSEL | WS_VSCROLL | WS_HSCROLL | WS_BORDER
+    LTEXT "尚未选择文件", ID_ADD_STATUS, 14, 167, 362, 14
+    DEFPUSHBUTTON "添加", IDOK, 302, 184, 74, 21
+    PUSHBUTTON "取消", IDCANCEL, 222, 184, 72, 21
+END
